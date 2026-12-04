@@ -31,7 +31,7 @@ If the tools aren't there or Chrome isn't connected, stop and ask the user to co
 
 Call `navigate` **standalone, without `tabId`**. It creates this session's tab group and tab by itself and returns the `tabId`. No separate `tabs_context_mcp` or `tabs_create_mcp` call is needed.
 
-If other agents may be using Chrome, call `tabs_context_mcp` with `createIfEmpty: true`, then `tabs_create_mcp`, and pass your own `tabId` to `navigate`. Without it, `navigate` takes over the first tab in the group, which may be another agent's. Then label the tab (see "One labelled tab per agent" in `~/.claude/skills/conventions.md`).
+If other agents may be using Chrome, call `tabs_context_mcp` with `createIfEmpty: true`. If that created the group, use its blank tab. Otherwise call `tabs_create_mcp`. Pass your own `tabId` to `navigate`. Without it, `navigate` takes over the first tab in the group, which may be another agent's. Then label the tab (see "One labelled tab per agent" in `~/.claude/skills/conventions.md`).
 
 ## 3. Prepare and measure (one batch)
 
